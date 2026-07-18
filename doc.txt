@@ -1,0 +1,19 @@
+*** To access env variables from client component we have to use the variable naming starts with
+NEXT_PUBLIC_ ***
+# What is SSG, ISG and dynamic SSR:
+
+cacheLife: it defines the time till the cache will be validate.
+SSG: SSG is a process where static html are created and send to the browser.
+SSR: SSR is almost same as SSG but it creates dynamic html meaning it will create a fresh html on each request.
+ISR: It will create the html page first and it will revalidate/rebuild the html page after specific time.
+
+Mutation: when we create/update something in the DB it calls mutation.
+Server function : server function is a asynchronous function that runs in the server.
+
+How do go with a project from scratch:
+
+1. project and folder structure planning.
+2. Implementing the project folder/file structure in code editor.
+3. Keep all folders that are not connected to route outside of app folder.
+4. We will use the (_) sign before a component name when we add the component inside app folder so that it does not build as a route.
+

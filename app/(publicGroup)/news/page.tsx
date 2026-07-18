@@ -1,11 +1,11 @@
 import React from 'react'
 
-const BlogPage = () => {
+const NewsPage = () => {
   return (
     <div>
-      Blog page
+      news page
     </div>
   )
 }
 
-export default BlogPage
+export default NewsPage
