@@ -20,6 +20,10 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
+import { logout } from "@/service/logout"
+import { useEffect, useState } from "react"
+import { toast } from "sonner"
+import { useRouter } from "next/navigation"
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -33,34 +37,7 @@ const accountOptions = [
   { label: "Profile", href: "/profile", icon: UserIcon },
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboardIcon },
   { label: "Settings", href: "/settings", icon: SettingsIcon },
-]
-
-/**
- * 
- * {
-    "success": true,
-    "statusCode": 200,
-    "message": "User profile fetched successfully",
-    "data": {
-        "profile": {
-            "id": "b5cb07cd-ad97-42db-a127-b2b899ab698d",
-            "name": "sajjad hossain",
-            "email": "sajjad@gmail.com",
-            "activeStatus": "ACTIVE",
-            "role": "ADMIN",
-            "createdAt": "2026-07-01T11:47:02.652Z",
-            "updatedAt": "2026-07-01T11:47:02.652Z",
-            "profile": {
-                "id": "01KWER21DX0NGHGZAJNDCK03N4",
-                "userId": "b5cb07cd-ad97-42db-a127-b2b899ab698d",
-                "profilePhoto": "https://ibb.co.com/6MCNHJJ",
-                "bio": null,
-                "createdAt": "2026-07-01T11:47:02.652Z",
-                "updatedAt": "2026-07-01T11:47:02.652Z"
-            }
-        }
-    }
- */
+];
 
 type IUser = {
     success: boolean,
@@ -91,6 +68,18 @@ type NavbarProps = {
 }
 
 export function Navbar({user}: NavbarProps) {
+
+    console.log("user success",user?.success);
+    const router = useRouter();
+
+  const handleUserMenuAction = async(action: string) => {
+    if(action === "logout"){
+        await logout();
+        toast.success("User logout successfully");
+        router.push("/login");
+    }
+  }
+
   return (
     <header className="border-b bg-background">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
@@ -114,7 +103,9 @@ export function Navbar({user}: NavbarProps) {
         </NavigationMenu>
 
         {/* Account dropdown */}
-        <DropdownMenu>
+        {
+            user?.success ?
+            <DropdownMenu>
             <DropdownMenuTrigger asChild>
                 <Button variant="outline">
                 <UserIcon data-icon="inline-start" />
@@ -140,12 +131,22 @@ export function Navbar({user}: NavbarProps) {
                 ))}
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem variant="destructive">
+                <DropdownMenuItem
+                 variant="destructive"
+                 onClick={async() => {
+                    await handleUserMenuAction("logout")
+                 }}
+                 >
                 <LogOutIcon className="mr-2 size-4" />
                 Log out
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>
+        : 
+        <Link href={"/login"}>
+            <Button variant={'outline'} className="cursor-pointer">Login</Button>
+        </Link>
+        }
       </div>
     </header>
   )
