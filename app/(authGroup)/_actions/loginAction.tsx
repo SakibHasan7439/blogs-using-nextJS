@@ -2,6 +2,7 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import jwt, { JwtPayload } from "jsonwebtoken";
 
 type LoginState = {
     success : true,
@@ -49,7 +50,22 @@ export const LoginAction = async(previousState : LoginState, formData: FormData)
             sameSite: "lax"
         });    
 
-        redirect("/dashboard", "replace");
+        const decodedToken = jwt.decode(result.data.accessToken) as JwtPayload;
+        switch (decodedToken.role) {
+            case "ADMIN":
+                redirect("/admin-dashboard")
+                break;
+            case "AUTHOR":
+                redirect("/author-dashboard")
+                break;
+            case "USER":
+                redirect("/dashboard")
+                break;
+            default:
+                break;
+        }
+ 
+        // redirect("/dashboard", "replace");
     }
 
     return result;
