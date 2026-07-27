@@ -21,7 +21,6 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
 import { logout } from "@/service/logout"
-import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import { useRouter } from "next/navigation"
 
@@ -31,6 +30,8 @@ const navLinks = [
   { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
+  { label: "News", href: "/news" },
+  { label: "Premium", href: "/premium" },
 ]
 
 const accountOptions = [
@@ -68,7 +69,7 @@ type NavbarProps = {
 }
 
 export function Navbar({user}: NavbarProps) {
-
+  console.log("user", user);
     console.log("user success",user?.success);
     const router = useRouter();
 
